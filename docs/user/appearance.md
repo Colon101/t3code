@@ -41,6 +41,18 @@ Open **Custom CSS** in the theme editor for styling beyond palette colors. Custo
 - External resource loading (`@import`, `image-set()`, and non-`data:`/`#id` `url()`) is blocked for security. Use a [background image](#background-image) for full-size images.
 - **Recovery**: If custom CSS hides something you need, run `t3 theme set t3-chat` on the server or press `Cmd+Option+A` / `Ctrl+Alt+A` to switch themes.
 
+### Transparent window
+
+On Linux desktop, turn on **Settings → Labs → Transparent window** and restart T3 Code to let your desktop show through the window. Blur comes from your compositor. Some desktops do not draw the window buttons on a transparent window.
+
+Themes can set how solid it is with Custom CSS. The default is `80%`:
+
+```css
+html[data-window-transparent] {
+  --window-opacity: 60%;
+}
+```
+
 ### Ask an agent
 
 An agent running on the same machine as the server in **Full access** mode can restyle T3 Code for you (for example, "give T3 Code a solarized theme"). It publishes an [environment theme](#environment-themes) and switches connected web and desktop clients to it. Ask the agent to switch back to a built-in theme to undo. It can also arrange thread rows in the sidebar and the mobile thread list (for example, "put the branch on the top line and hide the project name"). Each device applies the layout once; your own later edits in **Settings → Appearance** (mobile: **Settings → Thread rows**) win.

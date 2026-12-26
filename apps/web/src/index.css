@@ -1307,6 +1307,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   background-size: var(--surface-grain-size);
 }
 
+/* The page behind the workspace. See-through in a transparent desktop window. */
+@utility bg-workspace {
+  background-color: var(--workspace-background, var(--background));
+}
+
 /* Suppress all transitions during theme changes */
 .no-transitions,
 .no-transitions *,
@@ -1684,6 +1689,21 @@ html[data-theme-token-probe] *::after {
 html[data-theme-id] [data-chat-header] {
   background-color: var(--toolbar-background);
   color: var(--contrast-toolbar-foreground);
+}
+
+/* index.html paints the window's tint once, on the root. Menus, dialogs, the composer and
+   side panels keep their own backgrounds. */
+html[data-window-transparent] {
+  --workspace-background: transparent;
+}
+
+html[data-window-transparent] :is([data-chat-header], [data-slot="sidebar-inner"]) {
+  background-color: transparent;
+}
+
+/* Page-colored so chat text cannot show behind it, which makes its square edge visible here. */
+html[data-window-transparent] [data-slot="composer-context-strip"] {
+  border-radius: 0 0 1rem 1rem;
 }
 
 html[data-theme-id] [data-chat-header] [data-slot="button"],

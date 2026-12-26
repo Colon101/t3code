@@ -1,6 +1,11 @@
 import { HOSTED_APP_CHANNEL } from "~/branding";
 import { isElectron } from "~/env";
-import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
+import {
+  isLinuxPlatform,
+  isMacPlatform,
+  isWindowsPlatform,
+  normalizeSearchText,
+} from "~/lib/utils";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@t3tools/contracts/keybindings";
 import { languageSearchTerms } from "@t3tools/client-runtime/locales";
@@ -64,6 +69,7 @@ export interface SettingsSearchItem {
   readonly desktopOnly?: boolean;
   readonly macOnly?: boolean;
   readonly nonMacOnly?: boolean;
+  readonly linuxOnly?: boolean;
   readonly windowsOnly?: boolean;
   readonly releaseChannelOnly?: boolean;
   readonly secretProvidersOnly?: boolean;
@@ -846,6 +852,14 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
     desktopOnly: true,
     nonMacOnly: true,
+  },
+  {
+    id: "transparent-window",
+    title: msg("Transparent window"),
+    to: "/settings/labs",
+    searchTerms: [msg("beta transparency translucent opacity blur glass see through background")],
+    desktopOnly: true,
+    linuxOnly: true,
   },
   {
     id: "auto-settle-inactive-threads",
@@ -2003,6 +2017,7 @@ export function settingsForThisPlatform(
       (!item.releaseChannelOnly || isElectron || HOSTED_APP_CHANNEL !== null) &&
       (!item.macOnly || isMacPlatform(platform)) &&
       (!item.nonMacOnly || !isMacPlatform(platform)) &&
+      (!item.linuxOnly || isLinuxPlatform(platform)) &&
       (!item.windowsOnly || isWindowsPlatform(platform)),
   );
 }

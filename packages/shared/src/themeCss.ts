@@ -164,6 +164,7 @@ export const THEME_GUIDE = [
   "The app's own rules can be more specific. If a rule has no effect, add !important.",
   "It cannot reach the terminal text, the file tree, or diff internals. Use color roles for those.",
   "Native scrollbars take `::-webkit-scrollbar` and `::-webkit-scrollbar-thumb`.",
+  "On Linux desktop the user can turn on a transparent window in Settings > Labs. Then `html[data-window-transparent]` matches and `--window-opacity` on it (default 80%) sets how solid the window is.",
   "Icons are `svg.lucide`. stroke-width, stroke-linecap, and stroke-linejoin restyle them.",
   "",
   "Stable selectors (other class names change between releases, so do not use them):",

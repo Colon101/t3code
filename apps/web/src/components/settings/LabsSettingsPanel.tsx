@@ -18,7 +18,7 @@ import {
   useClientSettings,
   useClientSettingsHydrationStatus,
 } from "~/hooks/useSettings";
-import { isMacPlatform } from "~/lib/utils";
+import { isLinuxPlatform, isMacPlatform } from "~/lib/utils";
 import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button } from "../ui/button";
@@ -61,6 +61,7 @@ export function LabsSettingsPanel() {
         <BackgroundCompactionRow />
         <FastWorktreeCheckoutRow />
         {isElectron && !isMacPlatform(navigator.platform) ? <KeepRunningInTrayRow /> : null}
+        {isElectron && isLinuxPlatform(navigator.platform) ? <TransparentWindowRow /> : null}
         <DeleteOldToolCallsRow />
       </SettingsSection>
     </SettingsPageContainer>
@@ -213,6 +214,29 @@ function BroadcastModeRow() {
   );
 }
 
+function TransparentWindowRow() {
+  const searchableSetting = useSearchableSetting();
+  const gt = useGT();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  return (
+    <SettingsRow
+      {...searchableSetting("transparent-window")}
+      devicePreference
+      description={gt`Your desktop shows through the window. Restart T3 Code to apply. Some desktops do not draw the window buttons on a transparent window.`}
+      control={
+        <Switch
+          checked={settings.transparentWindowEnabled}
+          onCheckedChange={(checked) =>
+            updateSettings({ transparentWindowEnabled: Boolean(checked) })
+          }
+          aria-label={gt`Transparent window`}
+        />
+      }
+    />
+  );
+}
+
 function KeepRunningInTrayRow() {
   const searchableSetting = useSearchableSetting();
   const { mode, setMode, requesting, permissionMessage } = useNotificationMode();
@@ -224,7 +248,7 @@ function KeepRunningInTrayRow() {
       {...searchableSetting("keep-running-in-tray")}
       devicePreference
       description={
-        navigator.platform.toLowerCase().includes("linux")
+        isLinuxPlatform(navigator.platform)
           ? gt`Closing the window keeps T3 Code running in the system tray, so agents and remote connections keep working. Open or quit it from the tray icon. If your desktop has no system tray, closing the window quits T3 Code.`
           : gt`Closing the window keeps T3 Code running in the system tray, so agents and remote connections keep working. Open or quit it from the tray icon.`
       }

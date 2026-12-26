@@ -12,6 +12,9 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (() => {
+        if (window.desktopBridge?.windowTransparent) {
+          document.documentElement.dataset.windowTransparent = "true";
+        }
         const LIGHT_BACKGROUND = "#ffffff";
         const DARK_BACKGROUND = "#000000";
         const CUSTOM_THEMES_STORAGE_KEY = "t3code:themes:v1";
@@ -371,6 +374,7 @@
                 ? DARK_BACKGROUND
                 : LIGHT_BACKGROUND;
           document.documentElement.style.backgroundColor = chromeColor;
+          document.documentElement.style.setProperty("--boot-chrome", chromeColor);
           if (hasSelection) {
             const splashColors = customSplash ?? builtInSplash ?? fallbackSplash;
             for (const [name, value] of Object.entries(splashColors)) {
@@ -388,6 +392,7 @@
           document.documentElement.classList.toggle("dark", prefersDark);
           const fallbackColor = prefersDark ? DARK_BACKGROUND : LIGHT_BACKGROUND;
           document.documentElement.style.backgroundColor = fallbackColor;
+          document.documentElement.style.setProperty("--boot-chrome", fallbackColor);
           setThemeColor(fallbackColor);
         }
       })();
@@ -427,6 +432,20 @@
       html[data-theme-selected="true"] #boot-shell {
         background: var(--boot-background);
         color: var(--boot-foreground);
+      }
+
+      /* A transparent desktop window: the root paints one tint, from the first frame on.
+         !important because the theme scripts write inline background colors. */
+      html[data-window-transparent] {
+        background-color: color-mix(
+          in srgb,
+          var(--app-chrome-background, var(--boot-chrome)) var(--window-opacity, 80%),
+          transparent
+        ) !important;
+      }
+
+      html[data-window-transparent] :is(body, #boot-shell) {
+        background-color: transparent !important;
       }
 
       #boot-shell-card {
